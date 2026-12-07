@@ -3,34 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BUSINESS PRO AFRICA - BTP Côte d'Ivoire</title>
+<title>Business Pro Africa</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f4f4;color:#222}
-header{background:#0a1f44;color:#fff;padding:20px;text-align:center}
-header h1{font-size:28px} header h1 span{color:#ffb400}
-header p{margin-top:8px;opacity:.9}
-.hero{background:#ffb400;padding:25px 15px;text-align:center}
-.hero h2{font-size:24px} .hero p{margin:10px 0}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:5px}
-.btn2{background:#0a1f44}
-section{padding:20px 15px;max-width:900px;margin:auto}
-.card{background:#fff;padding:18px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card h3{margin-bottom:8px;color:#0a1f44} .price{color:#e67e00;font-weight:bold;font-size:18px;margin:8px 0}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
-button{width:100%;padding:14px;background:#0a1f44;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:16px}
-footer{background:#0a1f44;color:#fff;text-align:center;padding:20px}
+body{background:#F2F4F8}
+.header{background:#1E3A8A;color:white;padding:20px 16px 30px;border-radius:0 0 25px 25px;text-align:center}
+.header h1{font-size:26px;font-weight:900}
+.header h1 span{color:#FACC15}
+.header p{font-size:13px;opacity:0.9;margin-top:4px}
+.search{background:white;display:flex;align-items:center;gap:8px;margin:16px;padding:12px 14px;border-radius:15px}
+.search input{border:none;outline:none;width:100%;font-size:14px}
+.section{padding:0 16px;margin-top:18px}
+.section h2{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{background:white;padding:16px 8px;border-radius:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.card .icon{font-size:28px}
+.card b{font-size:12px;display:block;margin-top:8px}
+.card small{font-size:11px;color:#666}
+.banner{background:#FACC15;padding:16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin:18px 16px}
+.banner b{font-size:15px}
+.banner p{font-size:12px}
+.banner button{background:#1E3A8A;color:white;border:none;padding:10px 16px;border-radius:20px;font-weight:bold}
+.list{background:white;border-radius:18px;padding:12px;margin:0 16px}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.item:last-child{border:none}
+.item img{width:60px;height:60px;border-radius:12px;object-fit:cover;background:#ddd}
+.price{color:#16A34A;font-weight:bold}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:14px;margin:20px 16px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
+.nav span{font-size:11px;text-align:center;color:#666}
+.nav .active{color:#1E3A8A;font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>BUSINESS <span>PRO</span> AFRICA</h1><p>BTP • Location d'engins • Matériaux • Chantiers • Abidjan, Côte d'Ivoire</p></header>
-<div class="hero"><h2>Ton chantier, sans stress. On s'occupe de tout.</h2><p>Location d'engins, matériaux livrés, main d'oeuvre qualifiée. Paiement Mobile Money.</p><a class="btn" href="https://wa.me/2250101239337">📲 Commander sur WhatsApp</a><a class="btn btn2" href="#devis">Demander un Devis</a></div>
-<section>
-<div class="card"><h3>🚜 1. Location d'Engins</h3><p>Pelle, Grue, Bétonnière, Camion Benne, Groupe électrogène.</p><p class="price">À partir de 45.000 FCFA / jour</p><a class="btn" href="https://wa.me/2250101239337?text=Bonjour%20je%20veux%20louer%20un%20engin">Louer un engin</a></div>
-<div class="card"><h3>🧱 2. Matériaux de Construction</h3><p>Ciment, Sable, Gravier, Fer, Briques, Tôles. Livraison rapide à Abidjan.</p><p class="price">Ciment 50kg : 4.500 FCFA - Sable / voyage : 85.000 FCFA</p><a class="btn" href="https://wa.me/2250101239337?text=Bonjour%20je%20veux%20commander%20des%20materiaux">Commander matériaux</a></div>
-<div class="card"><h3>🏗️ 3. Construction & Rénovation</h3><p>Villa, Immeuble, Boutique, Clôture. Devis gratuit en 24h.</p><p class="price">Devis GRATUIT</p><a class="btn" href="https://wa.me/2250101239337?text=Bonjour%20je%20veux%20un%20devis%20construction">Demander devis</a></div>
-<div class="card" id="devis"><h3>📋 Demande de Devis Rapide</h3><form onsubmit="alert('Merci ! On te rappelle sur WhatsApp.');return false;"><input placeholder="Ton Nom" required><input placeholder="Ton WhatsApp ex: 07 00 00 00 00" required><select><option>Que veux-tu ?</option><option>Location engin</option><option>Matériaux</option><option>Construction</option></select><textarea placeholder="Décris ton besoin..."></textarea><button>ENVOYER MA DEMANDE</button></form></div>
-</section>
-<footer><p>BUSINESS PRO AFRICA - Abidjan, Côte d'Ivoire</p><p>WhatsApp : 01 01 23 93 37 • Paiement : Wave / Orange Money / MTN MoMo</p><p>© 2026 - Tous droits réservés</p></footer>
+
+<div class="header">
+<h1>BUSINESS <span>PRO</span> AFRICA</h1>
+<p>LE BTP SANS FRONTIÈRES</p>
+</div>
+
+<div class="search">🔍 <input placeholder="Rechercher un engin, un matériau..."></div>
+
+<div class="section">
+<h2>Nos Services</h2>
+<div class="grid">
+<div class="card"><div class="icon">🚜</div><b>Location d'engins</b><small>Pelle, Bulldozer</small></div>
+<div class="card"><div class="icon">👷</div><b>Emploi</b><small>Maçon, Électricien</small></div>
+<div class="card"><div class="icon">🧱</div><b>Matériaux</b><small>Ciment, Fer, Sable</small></div>
+</div>
+</div>
+
+<div class="banner">
+<div><b>Besoin d'un engin ?</b><p>Location rapide à Abidjan</p></div>
+<button>Louer →</button>
+</div>
+
+<div class="section"><h2>Engins Populaires</h2></div>
+<div class="list">
+<div class="item"><img><div><b>Mini Pelle - CAT 301</b><br><small>⭐ 4.8 • Abidjan</small><br><span class="price">45 000 FCFA / jour</span></div></div>
+<div class="item"><img><div><b>Bulldozer D6</b><br><small>⭐ 4.9 • Yopougon</small><br><span class="price">85 000 FCFA / jour</span></div></div>
+</div>
+
+<a class="btn" href="https://wa.me/2250101239337">💬 Discuter sur WhatsApp</a>
+
+<div style="height:70px"></div>
+<div class="nav">
+<span class="active">🏠<br>Accueil</span><span>🚜<br>Engins</span><span>👷<br>Emploi</span><span>🧱<br>Matériaux</span><span>👤<br>Compte</span>
+</div>
+
 </body>
 </html>
