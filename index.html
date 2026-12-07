@@ -99,6 +99,28 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:11px;lin
 <section id="accountView" class="hidden">
  <div class="panel"><h2>Mon espace</h2><div id="accountContent"><p class="muted">Connectez-vous ou créez un compte pour accéder à votre espace personnel.</p><button class="btn btn-blue" onclick="openAuth()">Connexion / Inscription</button></div></div>
 </section>
+
+<section id="businessView" class="hidden">
+ <div class="panel"><h2>💰 Nos Tarifs & Business</h2><p class="muted">6 sources de revenus pour faire grandir BUSINESS PRO AFRICA.</p>
+ <div class="stats">
+  <div class="stat"><b>1. Location d'engins</b><span>Commission 5% par location</span></div>
+  <div class="stat"><b>2. Matériaux</b><span>Commission 2% par vente</span></div>
+  <div class="stat"><b>3. Emploi BTP</b><span>Frais de recrutement</span></div>
+  <div class="stat"><b>4. Abonnements</b><span>0 à 30 000 FCFA / mois</span></div>
+  <div class="stat"><b>5. Prestations</b><span>Commission 3%</span></div>
+  <div class="stat"><b>6. Services Pro</b><span>Commission 5%</span></div>
+ </div>
+ <h3 style="margin:15px 0 8px">Abonnements</h3>
+ <p class="muted">✅ Découverte : 0 FCFA - 1 annonce<br>⭐ Starter : 5 000 FCFA / mois - 5 annonces<br>🔥 Pro : 15 000 FCFA / mois - 20 annonces<br>👑 Premium : 30 000 FCFA / mois - Illimité</p>
+ <h3 style="margin:15px 0 8px">Paiements acceptés</h3>
+ <p class="muted">📱 Wave - Orange Money - MTN MoMo<br>💳 Visa / Mastercard</p>
+ <h3 style="margin:15px 0 8px">Tableau de bord - Objectif</h3>
+ <div class="stat"><b>1 500 000 FCFA / mois</b><span>Objectif à 6 mois - 100 annonces payantes</span></div>
+ <p class="muted" style="margin-top:10px">Ordre de développement :<br>1. Location d'engins<br>2. Matériaux<br>3. Emploi BTP<br>4. Abonnements</p>
+ <div class="form-actions"><button class="btn btn-blue" onclick="openAuth()">Choisir un abonnement</button><button class="btn btn-green" onclick="window.open('https://wa.me/2250101239337','_blank')">Discuter sur WhatsApp</button></div>
+ </div>
+</section>
+
 <section id="publishView" class="hidden">
  <div class="panel"><h2>Publier une annonce</h2><p class="muted">Présentez votre offre aux professionnels et clients du réseau BUSINESS PRO AFRICA.</p>
  <form id="publishForm" class="form-grid" style="margin-top:14px">
@@ -126,6 +148,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:11px;lin
  <button onclick="filterService('engins')"><strong>🚜</strong>Engins</button>
  <button onclick="filterService('emploi')"><strong>👷</strong>Emploi</button>
  <button onclick="showPublish()"><strong>➕</strong>Publier</button>
+ <button onclick="showBusiness()"><strong>💰</strong>Tarifs</button>
  <button onclick="showAccount()"><strong>👤</strong>Mon espace</button>
 </nav>
 
@@ -182,10 +205,11 @@ function renderAds(){
 function filterService(cat){currentCategory=cat;document.getElementById('searchInput').value='';showSection('homeView','navHome');renderAds();document.getElementById('listings').scrollIntoView({behavior:'smooth',block:'start'})}
 function showAll(){currentCategory='all';document.getElementById('searchInput').value='';showHome()}
 function setNav(id){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(id)document.getElementById(id).classList.add('active')}
-function showSection(id,nav){['homeView','accountView','publishView'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));setNav(nav)}
+function showSection(id,nav){['homeView','accountView','publishView','businessView'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));setNav(nav)}
 function showHome(){currentCategory='all';showSection('homeView','navHome');renderAds();window.scrollTo({top:0,behavior:'smooth'})}
 function showPublish(){if(!read(KEY_USER,null)){openAuth();return}showSection('publishView',null);window.scrollTo({top:0,behavior:'smooth'})}
 function openPublish(){showPublish()}
+function showBusiness(){showSection('businessView',null);window.scrollTo({top:0,behavior:'smooth'})}
 function showAccount(){showSection('accountView',null);renderAccount();window.scrollTo({top:0,behavior:'smooth'})}
 function renderAccount(){
  const user=read(KEY_USER,null),box=document.getElementById('accountContent');
