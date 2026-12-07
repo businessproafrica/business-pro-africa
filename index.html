@@ -1,75 +1,595 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Pro Africa</title>
+<meta name="theme-color" content="#073B78">
+<title>BUSINESS PRO AFRICA | Le BTP sans frontières</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#F2F4F8}
-.header{background:#1E3A8A;color:white;padding:20px 16px 30px;border-radius:0 0 25px 25px;text-align:center}
-.header h1{font-size:26px;font-weight:900}
-.header h1 span{color:#FACC15}
-.header p{font-size:13px;opacity:0.9;margin-top:4px}
-.search{background:white;display:flex;align-items:center;gap:8px;margin:16px;padding:12px 14px;border-radius:15px}
-.search input{border:none;outline:none;width:100%;font-size:14px}
-.section{padding:0 16px;margin-top:18px}
-.section h2{font-size:16px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.card{background:white;padding:16px 8px;border-radius:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
-.card .icon{font-size:28px}
-.card b{font-size:12px;display:block;margin-top:8px}
-.card small{font-size:11px;color:#666}
-.banner{background:#FACC15;padding:16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin:18px 16px}
-.banner b{font-size:15px}
-.banner p{font-size:12px}
-.banner button{background:#1E3A8A;color:white;border:none;padding:10px 16px;border-radius:20px;font-weight:bold}
-.list{background:white;border-radius:18px;padding:12px;margin:0 16px}
-.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-.item:last-child{border:none}
-.item img{width:60px;height:60px;border-radius:12px;object-fit:cover;background:#ddd}
-.price{color:#16A34A;font-weight:bold}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:14px;margin:20px 16px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:16px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #eee}
-.nav span{font-size:11px;text-align:center;color:#666}
-.nav .active{color:#1E3A8A;font-weight:bold}
+:root {
+  --blue:#073B78;
+  --yellow:#FFB928;
+  --bg:#F2F5FA;
+  --white:#FFFFFF;
+  --green:#16A34A;
+  --text:#172B4D;
+  --muted:#64748B;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:85px;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.header {
+  background:linear-gradient(135deg,#073B78,#1259A5);
+  color:white;
+  padding:25px 18px 28px;
+  border-radius:0 0 25px 25px;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:900;
+}
+
+.logo span {
+  color:var(--yellow);
+}
+
+.country {
+  font-size:11px;
+  background:#ffffff22;
+  padding:8px 10px;
+  border-radius:20px;
+}
+
+.header h2 {
+  font-size:25px;
+  line-height:1.3;
+  margin-bottom:8px;
+}
+
+.header h2 span {
+  color:var(--yellow);
+}
+
+.header p {
+  font-size:13px;
+  opacity:.9;
+  line-height:1.6;
+}
+
+.search {
+  background:white;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:14px;
+  border-radius:14px;
+  margin:18px 16px;
+  box-shadow:0 3px 12px #00000009;
+}
+
+.search input {
+  width:100%;
+  border:0;
+  outline:none;
+  font-size:14px;
+}
+
+.section {
+  margin:23px 16px 12px;
+}
+
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.section-title h3 {
+  font-size:18px;
+}
+
+.section-title small {
+  color:var(--blue);
+  font-weight:bold;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.card {
+  background:white;
+  border-radius:16px;
+  padding:16px 7px;
+  text-align:center;
+  box-shadow:0 3px 12px #00000008;
+  border:1px solid #edf0f5;
+  transition:.2s;
+}
+
+.card:active {
+  transform:scale(.96);
+}
+
+.card .icon {
+  font-size:30px;
+  margin-bottom:9px;
+}
+
+.card b {
+  display:block;
+  font-size:12px;
+  line-height:1.4;
+}
+
+.card small {
+  color:var(--muted);
+  font-size:10px;
+  display:block;
+  margin-top:5px;
+}
+
+.banner {
+  background:var(--yellow);
+  margin:22px 16px;
+  border-radius:18px;
+  padding:19px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.banner h3 {
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.banner p {
+  font-size:12px;
+}
+
+.btn-blue {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:11px 15px;
+  font-size:12px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.listing {
+  background:white;
+  border-radius:17px;
+  margin:0 16px 12px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  box-shadow:0 3px 12px #00000008;
+}
+
+.listing img {
+  width:105px;
+  height:100px;
+  object-fit:cover;
+  border-radius:12px;
+  background:#ddd;
+}
+
+.listing-info {
+  flex:1;
+  min-width:0;
+}
+
+.listing-info h4 {
+  font-size:13px;
+  margin:5px 0;
+}
+
+.listing-info small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.price {
+  color:var(--green);
+  font-weight:bold;
+  font-size:13px;
+  margin-top:9px;
+}
+
+.tag {
+  display:inline-block;
+  background:#E8F1FF;
+  color:var(--blue);
+  font-size:10px;
+  padding:5px 8px;
+  border-radius:15px;
+}
+
+.empty {
+  display:none;
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.whatsapp {
+  display:block;
+  margin:22px 16px;
+  padding:15px;
+  text-align:center;
+  background:#25D366;
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+}
+
+.countries {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.countries span {
+  background:white;
+  padding:9px 11px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+footer {
+  text-align:center;
+  padding:25px 15px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:white;
+  display:flex;
+  justify-content:space-around;
+  padding:11px 3px;
+  box-shadow:0 -3px 15px #0000000c;
+  z-index:10;
+}
+
+.nav button {
+  background:none;
+  border:0;
+  color:#64748B;
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+
+.nav button strong {
+  font-size:20px;
+}
+
+.nav button.active {
+  color:var(--blue);
+  font-weight:bold;
+}
+
+@media(min-width:700px) {
+  .header,.section,.search,.banner,.listing,.countries-section {
+    max-width:850px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+}
 </style>
 </head>
+
 <body>
 
-<div class="header">
-<h1>BUSINESS <span>PRO</span> AFRICA</h1>
-<p>LE BTP SANS FRONTIÈRES</p>
+<header class="header">
+  <div class="top">
+    <div class="logo">BUSINESS <span>PRO</span> AFRICA</div>
+    <div class="country">🌍 AFRIQUE</div>
+  </div>
+
+  <h2>Construisons<br><span>ce qui est bon.</span></h2>
+  <p>Connecter • Construire • Réussir en Afrique.</p>
+  <p><b>LE BTP SANS FRONTIÈRES</b></p>
+</header>
+
+<div class="search">
+  🔍
+  <input id="searchInput"
+  type="search"
+  placeholder="Rechercher un engin, un emploi, un matériau...">
 </div>
 
-<div class="search">🔍 <input placeholder="Rechercher un engin, un matériau..."></div>
+<section class="section">
+  <div class="section-title">
+    <h3>Nos services</h3>
+    <small>Tout le BTP en un seul endroit</small>
+  </div>
 
-<div class="section">
-<h2>Nos Services</h2>
-<div class="grid">
-<div class="card"><div class="icon">🚜</div><b>Location d'engins</b><small>Pelle, Bulldozer</small></div>
-<div class="card"><div class="icon">👷</div><b>Emploi</b><small>Maçon, Électricien</small></div>
-<div class="card"><div class="icon">🧱</div><b>Matériaux</b><small>Ciment, Fer, Sable</small></div>
-</div>
-</div>
+  <div class="grid">
+    <button class="card" onclick="filterService('engins')">
+      <div class="icon">🚜</div>
+      <b>Location d'engins</b>
+      <small>Pelles, grues, camions</small>
+    </button>
+
+    <button class="card" onclick="filterService('emploi')">
+      <div class="icon">👷</div>
+      <b>Emploi BTP</b>
+      <small>Offres et recrutement</small>
+    </button>
+
+    <button class="card" onclick="filterService('materiaux')">
+      <div class="icon">🧱</div>
+      <b>Matériaux</b>
+      <small>Ciment, fer, sable</small>
+    </button>
+
+    <button class="card" onclick="filterService('entreprises')">
+      <div class="icon">🏗️</div>
+      <b>Entreprises</b>
+      <small>Professionnels du BTP</small>
+    </button>
+
+    <button class="card" onclick="filterService('chantiers')">
+      <div class="icon">🏢</div>
+      <b>Chantiers</b>
+      <small>Projets et travaux</small>
+    </button>
+
+    <button class="card" onclick="filterService('prestataires')">
+      <div class="icon">🤝</div>
+      <b>Prestataires</b>
+      <small>Clients et partenaires</small>
+    </button>
+  </div>
+</section>
 
 <div class="banner">
-<div><b>Besoin d'un engin ?</b><p>Location rapide à Abidjan</p></div>
-<button>Louer →</button>
+  <div>
+    <h3>Un projet de construction ?</h3>
+    <p>Trouvez les bons professionnels.</p>
+  </div>
+  <button class="btn-blue" onclick="contactWhatsApp()">
+    Commencer →
+  </button>
 </div>
 
-<div class="section"><h2>Engins Populaires</h2></div>
-<div class="list">
-<div class="item"><img><div><b>Mini Pelle - CAT 301</b><br><small>⭐ 4.8 • Abidjan</small><br><span class="price">45 000 FCFA / jour</span></div></div>
-<div class="item"><img><div><b>Bulldozer D6</b><br><small>⭐ 4.9 • Yopougon</small><br><span class="price">85 000 FCFA / jour</span></div></div>
+<section class="section">
+  <div class="section-title">
+    <h3 id="listingTitle">Annonces populaires</h3>
+    <small onclick="showAll()" style="cursor:pointer">Voir tout →</small>
+  </div>
+</section>
+
+<div id="listings">
+
+  <article class="listing" data-category="engins">
+    <img src="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=300"
+    alt="Engin de chantier">
+    <div class="listing-info">
+      <span class="tag">LOCATION D'ENGINS</span>
+      <h4>Mini Pelle - CAT 301</h4>
+      <small>⭐ 4.8 • Abidjan</small>
+      <div class="price">45 000 FCFA / jour</div>
+    </div>
+  </article>
+
+  <article class="listing" data-category="engins">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300"
+    alt="Matériel de chantier">
+    <div class="listing-info">
+      <span class="tag">LOCATION D'ENGINS</span>
+      <h4>Bulldozer D6</h4>
+      <small>⭐ 4.9 • Yopougon</small>
+      <div class="price">85 000 FCFA / jour</div>
+    </div>
+  </article>
+
+  <article class="listing" data-category="materiaux">
+    <img src="https://images.unsplash.com/photo-1513467655676-561b7d489a88?w=300"
+    alt="Matériaux de construction">
+    <div class="listing-info">
+      <span class="tag">MATÉRIAUX</span>
+      <h4>Matériaux de construction</h4>
+      <small>📍 Abidjan</small>
+      <div class="price">Prix sur demande</div>
+    </div>
+  </article>
+
+  <article class="listing" data-category="emploi">
+    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=300"
+    alt="Travaux de construction">
+    <div class="listing-info">
+      <span class="tag">EMPLOI BTP</span>
+      <h4>Recherche de maçons</h4>
+      <small>📍 Abidjan</small>
+      <div class="price">Offre d'emploi</div>
+    </div>
+  </article>
+
 </div>
 
-<a class="btn" href="https://wa.me/2250101239337">💬 Discuter sur WhatsApp</a>
-
-<div style="height:70px"></div>
-<div class="nav">
-<span class="active">🏠<br>Accueil</span><span>🚜<br>Engins</span><span>👷<br>Emploi</span><span>🧱<br>Matériaux</span><span>👤<br>Compte</span>
+<div class="empty" id="empty">
+  Aucune annonce trouvée.
 </div>
+
+<a class="whatsapp"
+href="https://wa.me/2250101239337">
+  💬 Discuter avec BUSINESS PRO AFRICA
+</a>
+
+<section class="section countries-section">
+  <h3 style="margin-bottom:12px">Nos pays de lancement</h3>
+  <div class="countries">
+    <span>🇨🇮 Côte d'Ivoire</span>
+    <span>🇸🇳 Sénégal</span>
+    <span>🇧🇫 Burkina Faso</span>
+    <span>🇬🇭 Ghana</span>
+    <span>🇲🇱 Mali</span>
+    <span>🇨🇩 RDC</span>
+    <span>🇬🇦 Gabon</span>
+    <span>🇨🇲 Cameroun</span>
+    <span>🇹🇬 Togo</span>
+    <span>🇧🇯 Bénin</span>
+  </div>
+</section>
+
+<footer>
+  <b>BUSINESS PRO AFRICA</b><br>
+  Le BTP sans frontières.<br>
+  Connecter • Construire • Réussir en Afrique.<br>
+  © 2026 BUSINESS PRO AFRICA. Tous droits réservés.
+</footer>
+
+<nav class="nav">
+  <button class="active" onclick="showAll(this)">
+    <strong>🏠</strong>Accueil
+  </button>
+  <button onclick="filterService('engins',this)">
+    <strong>🚜</strong>Engins
+  </button>
+  <button onclick="filterService('emploi',this)">
+    <strong>👷</strong>Emploi
+  </button>
+  <button onclick="filterService('materiaux',this)">
+    <strong>🧱</strong>Matériaux
+  </button>
+  <button onclick="contactWhatsApp()">
+    <strong>👤</strong>Contact
+  </button>
+</nav>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const listings = [...document.querySelectorAll('.listing')];
+const empty = document.getElementById('empty');
+const title = document.getElementById('listingTitle');
+
+let currentCategory = 'all';
+
+function updateListings() {
+  const query = searchInput.value.toLowerCase().trim();
+  let count = 0;
+
+  listings.forEach(item => {
+    const matchesCategory =
+      currentCategory === 'all' ||
+      item.dataset.category === currentCategory;
+
+    const matchesSearch =
+      item.textContent.toLowerCase().includes(query);
+
+    const visible = matchesCategory && matchesSearch;
+    item.style.display = visible ? 'flex' : 'none';
+
+    if (visible) count++;
+  });
+
+  empty.style.display = count ? 'none' : 'block';
+}
+
+function filterService(category, button) {
+  currentCategory = category;
+  searchInput.value = '';
+
+  const names = {
+    engins:'Location d’engins',
+    emploi:'Emploi BTP',
+    materiaux:'Matériaux',
+    entreprises:'Entreprises BTP',
+    chantiers:'Chantiers',
+    prestataires:'Prestataires'
+  };
+
+  title.textContent = names[category] || 'Annonces';
+  updateListings();
+
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  if (button) button.classList.add('active');
+
+  document.getElementById('listings').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+function showAll(button) {
+  currentCategory = 'all';
+  searchInput.value = '';
+  title.textContent = 'Annonces populaires';
+  updateListings();
+
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  const home = document.querySelector('.nav button');
+  home.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+searchInput.addEventListener('input', updateListings);
+
+function contactWhatsApp() {
+  window.open(
+    'https://wa.me/2250101239337',
+    '_blank'
+  );
+}
+
+updateListings();
+</script>
 
 </body>
 </html>
